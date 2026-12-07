@@ -57,16 +57,13 @@ This allows up to **4,050 covers in total**.
 
 ## How to Use
 
-1. Copy the firmware `.BIN` file to the SD card.
-2. On the EverDrive-MD, open the **OS Update** menu, select the file, and update using the modified firmware.
-3. On the computer, open the **EDMD Cover Pack Tool**.
-4. Select the folder containing the ROMs.
-5. Select the folder containing the covers.
-6. Choose the root of the SD card as the destination.
-7. Click **Generate .PAK**.
-8. Confirm that the files `0.PAK`, `A.PAK` through `Z.PAK` were generated in the root of the SD card.
-9. Insert the SD card into the EverDrive-MD and open the file browser.
-10. When the cursor is placed over a ROM with an associated cover, the cover will be displayed automatically.
+1. Open **EDMD Cover Tools** (`EDMD-Cover-Tools.exe`) and choose the SD card at the top of the window.
+2. In **Install firmware**, choose the language and click **Install to card**: the tool downloads the latest version from the [releases](https://github.com/Guga-Tavinho/Tavinho-edmd-covers/releases) and copies the `.BIN` file to the root of the SD card.
+3. On the EverDrive-MD, open the **OS Update** menu, select the file, and update using the modified firmware.
+4. On the computer, in **My games**, use **Search covers online** (the `covers-pack` folder of this repository) or **Search covers locally**, or choose the cover for each game.
+5. In **Generate .PAK**, click **Generate .PAK**. The files `0.PAK`, `A.PAK` through `Z.PAK` are written to the root of the SD card.
+6. Insert the SD card into the EverDrive-MD and open the file browser.
+7. When the cursor is placed over a ROM with an associated cover, the cover will be displayed automatically.
 
 ## Technical Base
 
@@ -171,23 +168,27 @@ To add or correct covers, simply generate the `.PAK` files again. Updating the f
 
 Main file:
 
-- `EDMD-Cover-Pack-Tool.exe`
+- `EDMD-Cover-Tools.exe` (built with `build.ps1`)
 
 Source:
 
-- `tools/edmd_cover_pack_gui.py`
+- `tools/edmd_cover_tools_gui.py` (interface), `tools/edmd_cover_engine.py`, `tools/edmd_cover_tools_lang.py`, `tools/edmd_menu_preview.py`, `tools/edmd_online.py`, `tools/edmd_firmware.py`
 
 Features:
 
-- selects the ROM folder;
-- selects the cover folder;
-- matches covers by relative name or identical name;
-- supports a manual CSV file for specific associations;
-- includes a 128x160 crop editor;
-- generates previews on the PC;
-- generates `.PAK` files by letter;
-- includes Portuguese, English, and Spanish interfaces;
-- includes credits and links.
+- reads the covers already in the `.PAK` files on the card;
+- lists the games on the card with thumbnail, pack and cover status, with search and filters;
+- preview of the EverDrive screen with the cover already converted;
+- searches covers online (the `covers-pack` folder) and in a folder on the computer;
+- manual cover choice and a 128x160 crop editor;
+- writes the cover of a single game without rebuilding the other `.PAK` files;
+- generates the `.PAK` files updating only what changed (or rebuilds everything);
+- deletes all covers from the card (with a backup);
+- exports the list of games without a cover as a `.txt` file;
+- installs the latest firmware in the chosen language;
+- Portuguese, English, and Spanish interfaces.
+
+Details in [`EDMD-Cover-Tools-README.md`](./EDMD-Cover-Tools-README.md) (Portuguese). The previous tool (`tools/edmd_cover_pack_gui.py`, `EDMD-Cover-Pack-Tool.exe`) is still in the repository.
 
 ## Final Result
 

@@ -57,18 +57,15 @@ Isso permite até **4050 capas no total**
 - Variantes PT-BR e ES.
 - Correção da troca de página no file browser: ao avançar/voltar página, o cursor volta para o primeiro item da página.
 
- ## Como usar
+## Como usar
 
-1. Copie a firmware `.BIN` para o cartão SD.
-2. No EverDrive-MD, abra o menu **OS Update** selecione e atualize usando a firmware modificada.
-3. No computador, abra a ferramenta **EDMD Cover Pack Tool**.
-4. Selecione a pasta onde estão as ROMs.
-5. Selecione a pasta onde estão as capas.
-6. Escolha a raiz do cartão SD como destino.
-7. Clique em **Gerar .PAK**.
-8. Confira se os arquivos `0.PAK`, `A.PAK` até `Z.PAK` foram gerados na raiz do SD.
-9. Coloque o SD no EverDrive-MD e abra o file browser.
-10. Ao passar o cursor sobre uma ROM com capa associada, as capas serão exibidas automaticamente.
+1. Abra a ferramenta **EDMD Cover Tools** (`EDMD-Cover-Tools.exe`) e escolha o cartão SD no topo da janela.
+2. Em **Instalar firmware**, escolha o idioma e clique em **Instalar no cartão**: a ferramenta baixa a versão mais recente das [releases](https://github.com/Guga-Tavinho/Tavinho-edmd-covers/releases) e copia o `.BIN` para a raiz do SD.
+3. No EverDrive-MD, abra o menu **OS Update**, selecione o arquivo e atualize usando a firmware modificada.
+4. No computador, em **Meus jogos**, use **Buscar capas online** (pasta `covers-pack` deste repositório) ou **Buscar capas localmente**, ou escolha a capa de cada jogo.
+5. Em **Gerar .PAK**, clique em **Gerar .PAK**. Os arquivos `0.PAK`, `A.PAK` até `Z.PAK` são gravados na raiz do SD.
+6. Coloque o SD no EverDrive-MD e abra o file browser.
+7. Ao passar o cursor sobre uma ROM com capa associada, as capas serão exibidas automaticamente.
 
 ## Base tecnica
 
@@ -173,23 +170,27 @@ Para adicionar ou corrigir capas, basta gerar novamente os `.PAK`. Nao e necessa
 
 Arquivo principal:
 
-- `EDMD-Cover-Pack-Tool.exe`
+- `EDMD-Cover-Tools.exe` (gerado com `build.ps1`)
 
 Fonte:
 
-- `tools/edmd_cover_pack_gui.py`
+- `tools/edmd_cover_tools_gui.py` (interface), `tools/edmd_cover_engine.py`, `tools/edmd_cover_tools_lang.py`, `tools/edmd_menu_preview.py`, `tools/edmd_online.py`, `tools/edmd_firmware.py`
 
 Funcoes:
 
-- seleciona pasta de ROMs;
-- seleciona pasta de capas;
-- associa capa por nome relativo ou nome identico;
-- permite CSV manual para associacoes especificas;
-- possui editor de recorte 128x160;
-- gera previews no PC;
-- gera `.PAK` por letra;
-- possui interface em portugues, ingles e espanhol;
-- possui creditos e links.
+- le as capas que ja estao nos `.PAK` do cartao;
+- lista os jogos do cartao com miniatura, pack e situacao da capa, com busca e filtros;
+- previa da tela do EverDrive com a capa ja convertida;
+- busca capas online (pasta `covers-pack`) e numa pasta do computador;
+- escolha manual da capa e editor de recorte 128x160;
+- grava a capa de um jogo so, sem refazer os outros `.PAK`;
+- gera os `.PAK` atualizando so o que mudou (ou refaz tudo do zero);
+- exclui todas as capas do cartao (com copia de seguranca);
+- exporta a lista de jogos sem capa em `.txt`;
+- instala a firmware mais recente do idioma escolhido;
+- interface em portugues, ingles e espanhol.
+
+Detalhes em [`EDMD-Cover-Tools-README.md`](./EDMD-Cover-Tools-README.md). A ferramenta anterior (`tools/edmd_cover_pack_gui.py`, `EDMD-Cover-Pack-Tool.exe`) continua no repositorio.
 
 ## Resultado final
 

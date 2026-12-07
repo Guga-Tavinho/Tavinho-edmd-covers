@@ -57,16 +57,13 @@ Esto permite hasta **4050 carátulas en total**.
 
 ## Cómo usarlo
 
-1. Copia el archivo de firmware `.BIN` en la tarjeta SD.
-2. En el EverDrive-MD, abre el menú **OS Update**, selecciona el archivo y actualiza utilizando el firmware modificado.
-3. En el ordenador, abre la herramienta **EDMD Cover Pack Tool**.
-4. Selecciona la carpeta donde se encuentran las ROMs.
-5. Selecciona la carpeta donde se encuentran las carátulas.
-6. Elige la raíz de la tarjeta SD como destino.
-7. Haz clic en **Generar .PAK**.
-8. Comprueba que los archivos `0.PAK`, `A.PAK` hasta `Z.PAK` se hayan generado en la raíz de la tarjeta SD.
-9. Inserta la tarjeta SD en el EverDrive-MD y abre el explorador de archivos.
-10. Al colocar el cursor sobre una ROM con una carátula asociada, la carátula se mostrará automáticamente.
+1. Abre la herramienta **EDMD Cover Tools** (`EDMD-Cover-Tools.exe`) y elige la tarjeta SD arriba en la ventana.
+2. En **Instalar firmware**, elige el idioma y haz clic en **Instalar en la tarjeta**: la herramienta descarga la versión más reciente de las [releases](https://github.com/Guga-Tavinho/Tavinho-edmd-covers/releases) y copia el archivo `.BIN` a la raíz de la tarjeta SD.
+3. En el EverDrive-MD, abre el menú **OS Update**, selecciona el archivo y actualiza utilizando el firmware modificado.
+4. En el ordenador, en **Mis juegos**, usa **Buscar carátulas en línea** (la carpeta `covers-pack` de este repositorio) o **Buscar carátulas localmente**, o elige la carátula de cada juego.
+5. En **Generar .PAK**, haz clic en **Generar .PAK**. Los archivos `0.PAK`, `A.PAK` hasta `Z.PAK` se graban en la raíz de la tarjeta SD.
+6. Inserta la tarjeta SD en el EverDrive-MD y abre el explorador de archivos.
+7. Al colocar el cursor sobre una ROM con una carátula asociada, la carátula se mostrará automáticamente.
 
 ## Base técnica
 
@@ -171,23 +168,27 @@ Para añadir o corregir carátulas, solo es necesario generar nuevamente los arc
 
 Archivo principal:
 
-- `EDMD-Cover-Pack-Tool.exe`
+- `EDMD-Cover-Tools.exe` (generado con `build.ps1`)
 
 Código fuente:
 
-- `tools/edmd_cover_pack_gui.py`
+- `tools/edmd_cover_tools_gui.py` (interfaz), `tools/edmd_cover_engine.py`, `tools/edmd_cover_tools_lang.py`, `tools/edmd_menu_preview.py`, `tools/edmd_online.py`, `tools/edmd_firmware.py`
 
 Funciones:
 
-- selecciona la carpeta de ROMs;
-- selecciona la carpeta de carátulas;
-- asocia carátulas mediante el nombre relativo o un nombre idéntico;
-- permite utilizar un archivo CSV manual para asociaciones específicas;
-- incluye un editor de recorte de 128x160;
-- genera vistas previas en el ordenador;
-- genera archivos `.PAK` por letra;
-- incluye interfaz en portugués, inglés y español;
-- incluye créditos y enlaces.
+- lee las carátulas que ya están en los archivos `.PAK` de la tarjeta;
+- lista los juegos de la tarjeta con miniatura, pack y estado de la carátula, con búsqueda y filtros;
+- vista previa de la pantalla del EverDrive con la carátula ya convertida;
+- busca carátulas en línea (carpeta `covers-pack`) y en una carpeta del ordenador;
+- elección manual de la carátula y editor de recorte de 128x160;
+- graba la carátula de un solo juego sin rehacer los otros `.PAK`;
+- genera los `.PAK` actualizando solo lo que cambió (o lo rehace todo);
+- elimina todas las carátulas de la tarjeta (con copia de seguridad);
+- exporta la lista de juegos sin carátula en `.txt`;
+- instala el firmware más reciente en el idioma elegido;
+- interfaz en portugués, inglés y español.
+
+Detalles en [`EDMD-Cover-Tools-README.md`](./EDMD-Cover-Tools-README.md) (en portugués). La herramienta anterior (`tools/edmd_cover_pack_gui.py`, `EDMD-Cover-Pack-Tool.exe`) sigue en el repositorio.
 
 ## Resultado final
 
